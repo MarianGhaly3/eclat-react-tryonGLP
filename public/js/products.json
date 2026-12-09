@@ -1,5 +1,4 @@
 {
-  "currency": "USD",
   "categories": [
     {
       "id": "eyewear",
@@ -93,7 +92,6 @@
       "subcategory": "Aviator",
       "price": 128,
       "oldPrice": 160,
-      "currency": "USD",
       "rating": 4.8,
       "reviewCount": 412,
       "badge": "Bestseller",
@@ -132,10 +130,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "lens": "#6b4a3a"
-      },
-      "url": "single-product.html?id=sol-aviator"
+        "scale": 1
+      }
     },
     {
       "id": "mila-cateye",
@@ -144,7 +140,6 @@
       "subcategory": "Cat-eye",
       "price": 112,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.7,
       "reviewCount": 268,
       "badge": "Trending",
@@ -183,11 +178,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "lens": "#2a1a14",
-        "frame": "#5a3420"
-      },
-      "url": "single-product.html?id=mila-cateye"
+        "scale": 1
+      }
     },
     {
       "id": "aria-round",
@@ -196,7 +188,6 @@
       "subcategory": "Optical",
       "price": 96,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.6,
       "reviewCount": 189,
       "badge": null,
@@ -231,12 +222,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "lens": "rgba(255,255,255,.08)",
-        "frame": "#C8A165",
-        "thin": true
-      },
-      "url": "single-product.html?id=aria-round"
+        "scale": 1
+      }
     },
     {
       "id": "rosa-square",
@@ -245,7 +232,6 @@
       "subcategory": "Sunglasses",
       "price": 118,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.5,
       "reviewCount": 97,
       "badge": "New",
@@ -280,11 +266,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "lens": "#e58aa2",
-        "frame": "#f0b6c4"
-      },
-      "url": "single-product.html?id=rosa-square"
+        "scale": 1
+      }
     },
     {
       "id": "lou-hoops",
@@ -293,7 +276,6 @@
       "subcategory": "Hoops",
       "price": 64,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.9,
       "reviewCount": 530,
       "badge": "Bestseller",
@@ -328,10 +310,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "style": "hoop"
-      },
-      "url": "single-product.html?id=lou-hoops"
+        "scale": 1
+      }
     },
     {
       "id": "perla-drops",
@@ -340,7 +320,6 @@
       "subcategory": "Pearls",
       "price": 72,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.8,
       "reviewCount": 221,
       "badge": null,
@@ -370,10 +349,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "style": "pearl"
-      },
-      "url": "single-product.html?id=perla-drops"
+        "scale": 1
+      }
     },
     {
       "id": "fleur-pendant",
@@ -382,7 +359,6 @@
       "subcategory": "Pendants",
       "price": 84,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.9,
       "reviewCount": 344,
       "badge": "Loved",
@@ -413,10 +389,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "style": "flower"
-      },
-      "url": "single-product.html?id=fleur-pendant"
+        "scale": 1
+      }
     },
     {
       "id": "trio-layered",
@@ -425,7 +399,6 @@
       "subcategory": "Layered",
       "price": 98,
       "oldPrice": 120,
-      "currency": "USD",
       "rating": 4.7,
       "reviewCount": 156,
       "badge": null,
@@ -455,10 +428,8 @@
           0,
           0
         ],
-        "scale": 1,
-        "style": "layered"
-      },
-      "url": "single-product.html?id=trio-layered"
+        "scale": 1
+      }
     },
     {
       "id": "velvet-berry",
@@ -467,7 +438,6 @@
       "subcategory": "Lips",
       "price": 32,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.8,
       "reviewCount": 902,
       "badge": "AI Match",
@@ -498,8 +468,7 @@
       "fit": "Warm · Neutral · Cool",
       "tryOn": {
         "type": "lips"
-      },
-      "url": "single-product.html?id=velvet-berry"
+      }
     },
     {
       "id": "glaze-gloss",
@@ -508,7 +477,6 @@
       "subcategory": "Gloss",
       "price": 28,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.6,
       "reviewCount": 318,
       "badge": null,
@@ -533,8 +501,7 @@
       "tryOn": {
         "type": "lips",
         "gloss": true
-      },
-      "url": "single-product.html?id=glaze-gloss"
+      }
     },
     {
       "id": "peach-blush",
@@ -543,7 +510,6 @@
       "subcategory": "Cheeks",
       "price": 30,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.7,
       "reviewCount": 275,
       "badge": null,
@@ -571,8 +537,7 @@
       "fit": "Fair · Medium · Deep",
       "tryOn": {
         "type": "blush"
-      },
-      "url": "single-product.html?id=peach-blush"
+      }
     },
     {
       "id": "dusk-palette",
@@ -581,7 +546,6 @@
       "subcategory": "Eyes",
       "price": 46,
       "oldPrice": 54,
-      "currency": "USD",
       "rating": 4.8,
       "reviewCount": 188,
       "badge": null,
@@ -608,8 +572,7 @@
       "fit": "All eye shapes",
       "tryOn": {
         "type": "eyes"
-      },
-      "url": "single-product.html?id=dusk-palette"
+      }
     },
     {
       "id": "petal-ring",
@@ -618,7 +581,6 @@
       "subcategory": "Gemstone",
       "price": 58,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.6,
       "reviewCount": 74,
       "badge": null,
@@ -635,8 +597,7 @@
         }
       ],
       "fit": "Sizes 5–9",
-      "tryOn": null,
-      "url": "single-product.html?id=petal-ring"
+      "tryOn": null
     },
     {
       "id": "nacre-clip",
@@ -645,7 +606,6 @@
       "subcategory": "Claw clips",
       "price": 26,
       "oldPrice": null,
-      "currency": "USD",
       "rating": 4.5,
       "reviewCount": 129,
       "badge": null,
@@ -662,8 +622,7 @@
         }
       ],
       "fit": "Medium · Thick hair",
-      "tryOn": null,
-      "url": "single-product.html?id=nacre-clip"
+      "tryOn": null
     }
   ]
 }
