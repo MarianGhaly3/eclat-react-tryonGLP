@@ -1,0 +1,32 @@
+/* Tailwind v4 — loaded through the @tailwindcss/vite plugin (see vite.config.js). */
+@import "tailwindcss";
+
+/* The static CSS in /public is not scanned for class names. */
+@source not "../public";
+
+/* ÉCLAT design tokens as Tailwind theme values (same values as :root in public/css/styles.css) */
+@theme {
+  --breakpoint-md: 901px;   /* up to 900px = mobile layout, as in the UI/UX files */
+  --breakpoint-lg: 1101px;  /* from 1101px = wide desktop */
+
+  --color-page: #FFF8F9;
+  --color-surface: #FFFFFF;
+  --color-blush: #FCEFF2;
+  --color-blush-deep: #F7E1E7;
+  --color-line: #F0D9DF;
+  --color-ink: #2A1420;
+  --color-ink-2: #5B3F4B;
+  --color-muted: #8A6E79;
+  --color-primary: #9E1F4B;
+  --color-primary-600: #82153C;
+  --color-primary-50: #FBE4EB;
+  --color-gold: #C8A165;
+  --color-gold-50: #F8EEDD;
+  --color-coral: #FF7A6B;
+  --color-lilac: #EDE3FA;
+  --color-lilac-ink: #6B4FA0;
+  --color-success: #2E8B6A;
+
+  --font-display: 'Zodiak', Georgia, serif;
+  --font-sans: 'Satoshi', 'Inter', system-ui, sans-serif;
+}

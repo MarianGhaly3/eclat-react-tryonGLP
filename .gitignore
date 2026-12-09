@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+
+# MediaPipe files are created by `npm install` (scripts/setup-mediapipe.mjs)
+public/mediapipe/

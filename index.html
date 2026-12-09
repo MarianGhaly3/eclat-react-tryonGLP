@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ÉCLAT — Virtual Try-On for Eyewear, Jewelry & Makeup</title>
+    <meta name="description" content="Try eyewear, jewelry and makeup live on your face with AI before you buy." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%239E1F4B'/><text x='16' y='22' font-family='Georgia' font-size='17' fill='white' text-anchor='middle'>É</text></svg>" />
+
+    <!-- Fonts: Zodiak (display / serif) + Satoshi (body) — Fontshare -->
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700,401,501&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+
+    <!-- Icons: Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- CSS layer order. Declared first so the site CSS in /public/css always sits
+         between Tailwind's base styles and its utility classes. -->
+    <style>
+      @layer theme, base, components, utilities;
+    </style>
+
+    <!-- Site CSS (static files from /public/css): tokens + components, then the motion layer -->
+    <link rel="stylesheet" href="%BASE_URL%css/styles.css" />
+    <link rel="stylesheet" href="%BASE_URL%css/motion.css" />
+  </head>
+  <body class="bg-page font-sans text-ink antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
