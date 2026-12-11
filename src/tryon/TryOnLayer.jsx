@@ -5,10 +5,10 @@
 // It is loaded with React.lazy, so three.js is only downloaded when the studio opens.
 import { Suspense, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
-import { CAMERA_FOV, OCCLUDER_ENABLED } from './config'
+import { CAMERA_FOV, FACE_LOST_MS, OCCLUDER_ENABLED } from './config'
 import { ANCHORS } from './anchors'
 import { coverSourceRect, coverViewOffset } from './geometry'
-import { getFaceLandmarker } from './faceTracker'
+import { detectFrame, getFaceLandmarker } from './faceTracker'
 import ErrorBoundary from './ErrorBoundary'
 import FaceRig from './FaceRig'
 import HeadOccluder from './HeadOccluder'
@@ -27,7 +27,7 @@ function CaptureBridge({ renderRef }) {
   return null
 }
 
-export default function TryOnLayer({ ref, source, mirror, models, makeup, onFaceChange, onFail, onModelFail, tune }) {
+export default function TryOnLayer({ ref, source, mirror, models, makeup, onFaceChange, onFail, onModelFail, onCanvasFail, tune }) {
   const boxRef = useRef(null)
   const makeupRef = useRef(null)
   const renderRef = useRef(null)
@@ -48,6 +48,39 @@ export default function TryOnLayer({ ref, source, mirror, models, makeup, onFace
       .catch((error) => { console.error('[try-on] tracker', error); if (!off) onFail?.(error) })
     return () => { off = true }
   }, [source.kind]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* ---- look at the camera: one plain loop, independent from three.js ----
+     It stores the newest face in `latest`. The makeup canvas and the 3D rig both read it. */
+  useEffect(() => {
+    if (!landmarker || !source.element) return undefined
+    const memo = { time: -1, done: false }
+    let frame = 0
+    let wasSeen = false
+    const tick = () => {
+      try {
+        const result = detectFrame(landmarker, source, memo)
+        if (result?.faceLandmarks?.[0]) {
+          latest.current = {
+            landmarks: result.faceLandmarks[0],
+            matrix: result.facialTransformationMatrixes?.[0]?.data ?? null,
+            seenAt: performance.now(),
+          }
+        }
+        // a still photo is analysed only once, so keep that face "fresh"
+        if (source.kind === 'image' && latest.current) latest.current.seenAt = performance.now()
+        const seen = !!latest.current && performance.now() - latest.current.seenAt < FACE_LOST_MS
+        if (seen !== wasSeen) { wasSeen = seen; onFaceChange?.(seen) }
+      } catch (error) {
+        console.error('[try-on] detection', error)
+        onFail?.(error)
+        return                                   // stop the loop, do not repeat the same error 60 times a second
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    latest.current = null
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [landmarker, source.element, source.kind]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---- size of the camera picture ---- */
   useEffect(() => {
@@ -113,27 +146,27 @@ export default function TryOnLayer({ ref, source, mirror, models, makeup, onFace
       className="t-fx"
       style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none', transform: mirror ? 'scaleX(-1)' : 'none' }}
     >
-      <Canvas
-        flat
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
-        camera={{ fov: CAMERA_FOV, near: 1, far: 2000, position: [0, 0, 0], manual: true }}
-        onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
-        style={{ position: 'absolute', inset: 0 }}
-      >
-        <StudioLight />
-        <CaptureBridge renderRef={renderRef} />
-        <FaceRig
-          landmarker={landmarker}
-          source={source}
-          view={view}
-          latest={latest}
-          onFaceChange={onFaceChange}
-          occluder={OCCLUDER_ENABLED || showOccluder ? <HeadOccluder show={showOccluder} /> : null}
-          head={models.filter((p) => !isBody(p)).map(renderModel)}
-          body={models.filter(isBody).map(renderModel)}
-        />
-      </Canvas>
+      {/* if three.js / WebGL fails, only the 3D pieces are lost: the makeup below keeps working */}
+      <ErrorBoundary onError={(error) => onCanvasFail?.(error)}>
+        <Canvas
+          flat
+          dpr={[1, 1.5]}
+          gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+          camera={{ fov: CAMERA_FOV, near: 1, far: 2000, position: [0, 0, 0], manual: true }}
+          onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
+          style={{ position: 'absolute', inset: 0 }}
+        >
+          <StudioLight />
+          <CaptureBridge renderRef={renderRef} />
+          <FaceRig
+            view={view}
+            latest={latest}
+            occluder={OCCLUDER_ENABLED || showOccluder ? <HeadOccluder show={showOccluder} /> : null}
+            head={models.filter((p) => !isBody(p)).map(renderModel)}
+            body={models.filter(isBody).map(renderModel)}
+          />
+        </Canvas>
+      </ErrorBoundary>
 
       {view && <MakeupLayer ref={makeupRef} products={makeup} latest={latest} view={view} box={box} />}
 

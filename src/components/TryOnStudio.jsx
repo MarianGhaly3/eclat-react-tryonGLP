@@ -8,6 +8,7 @@ import { useStore } from '../context/StoreContext'
 import { useUI } from '../context/UIContext'
 import { asset, money } from '../utils/format'
 import { MAKEUP_TYPES } from '../tryon/config'
+import { explainTrackerError } from '../tryon/faceTracker'
 
 // three.js + MediaPipe are big: download them only when the studio is opened
 const TryOnLayer = lazy(() => import('../tryon/TryOnLayer'))
@@ -29,6 +30,8 @@ export default function TryOnStudio() {
   const [snapshot, setSnapshot] = useState(null)       // small preview after taking a photo
   const [faceSeen, setFaceSeen] = useState(false)      // is a face found right now?
   const [trackerFailed, setTrackerFailed] = useState(false)  // MediaPipe / WebGL could not start -> stickers only
+  const [trackerError, setTrackerError] = useState('')  // the reason, shown on screen so the problem is never silent
+  const [threeFailed, setThreeFailed] = useState(false)      // WebGL / three.js failed -> no 3D, but makeup still works
   const [failedModels, setFailedModels] = useState(() => new Set()) // pieces whose GLB did not load
   const tune = new URLSearchParams(window.location.search).has('tune') // ?tune=1 shows the fitting sliders
 
@@ -86,6 +89,8 @@ export default function TryOnStudio() {
     ids.map(getProduct).filter((p) => p?.tryOn).forEach((p) => { start[p.tryOn.type] = p.id })
     setSelected(start)
     setTrackerFailed(false)
+    setTrackerError('')
+    setThreeFailed(false)
     setFailedModels(new Set())
     setCategory(tab || (ids.length === 1 ? getProduct(ids[0]).category : 'all'))
 
@@ -105,7 +110,7 @@ export default function TryOnStudio() {
   const worn = Object.values(selected).map(getProduct)
 
   // How each worn piece is shown: GLB in 3D, makeup on the face, or the old sticker as a fallback
-  const models = trackerFailed ? [] : worn.filter((p) => p.tryOn.model && !failedModels.has(p.id))
+  const models = trackerFailed || threeFailed ? [] : worn.filter((p) => p.tryOn.model && !failedModels.has(p.id))
   const makeup = trackerFailed ? [] : worn.filter((p) => MAKEUP_TYPES.includes(p.tryOn.type))
   const stickers = worn.filter((p) => !models.includes(p) && !makeup.includes(p))
   const source = mode === 'live'
@@ -113,6 +118,7 @@ export default function TryOnStudio() {
     : { kind: 'image', element: demoRef.current }
   const showLayer = studio.open && !status?.spinner && !trackerFailed
   const needFace = showLayer && !faceSeen && models.length + makeup.length > 0
+  const message = status?.text || trackerError || (needFace ? 'Look straight at the camera' : '')
 
   const togglePiece = (product) => {
     const slot = product.tryOn.type
@@ -189,7 +195,8 @@ export default function TryOnStudio() {
                 makeup={makeup}
                 tune={tune}
                 onFaceChange={setFaceSeen}
-                onFail={() => setTrackerFailed(true)}
+                onFail={(error) => { setTrackerFailed(true); setTrackerError(explainTrackerError(error)) }}
+                onCanvasFail={() => setThreeFailed(true)}
                 onModelFail={(id) => setFailedModels((set) => new Set(set).add(id))}
               />
             </Suspense>
@@ -211,10 +218,10 @@ export default function TryOnStudio() {
           )}
         </div>
 
-        {(status || needFace) && (
+        {message && (
           <div className="t-status">
             {status?.spinner && <div className="spinner" />}
-            <div>{status ? status.text : 'Look straight at the camera'}</div>
+            <div>{message}</div>
           </div>
         )}
 

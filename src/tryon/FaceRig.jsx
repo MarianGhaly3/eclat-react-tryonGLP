@@ -1,11 +1,11 @@
-// Tryon-FaceRig: the heart of the try-on. Runs inside <Canvas>, once per frame:
-//   look at the camera picture -> read the head pose -> smooth it -> move the "head" group -> three.js draws.
+// Tryon-FaceRig: places the 3D pieces. Runs inside <Canvas>, once per frame:
+//   read the newest head pose (found by TryOnLayer) -> smooth it -> move the "head" group -> three.js draws.
+// It does NOT look at the camera itself: TryOnLayer does that, so the makeup works even without 3D.
 import { useLayoutEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Matrix4, Quaternion, Vector3 } from 'three'
 import { CAMERA_FOV, FACE_LOST_MS, NECK_FOLLOW, NECK_PIVOT, SMOOTHING } from './config'
 import { dampFactor } from './geometry'
-import { detectFrame } from './faceTracker'
 
 const matrix = new Matrix4()
 const pivot = new Vector3()
@@ -13,19 +13,15 @@ const shifted = new Vector3()
 const neckPivot = new Vector3(...NECK_PIVOT)
 const bodyQuat = new Quaternion()
 
-export default function FaceRig({ landmarker, source, view, head, body, occluder, latest, onFaceChange }) {
+export default function FaceRig({ view, head, body, occluder, latest }) {
   const camera = useThree((state) => state.camera)
   const headRef = useRef()
   const bodyRef = useRef()
-  const memo = useRef({ time: -1, done: false })
   const pose = useRef({
-    seenAt: 0, visible: false, snap: true,
+    seenAt: 0, handled: 0, snap: true,
     pos: new Vector3(), quat: new Quaternion(), scale: new Vector3(1, 1, 1),
     nextPos: new Vector3(), nextQuat: new Quaternion(), nextScale: new Vector3(1, 1, 1),
   })
-
-  // New picture (other camera / other photo): analyse again from scratch.
-  useLayoutEffect(() => { memo.current = { time: -1, done: false } }, [source.element, source.kind])
 
   // The 3D camera copies MediaPipe's camera and the same crop as the <video> (object-fit: cover).
   useLayoutEffect(() => {
@@ -40,21 +36,19 @@ export default function FaceRig({ landmarker, source, view, head, body, occluder
     const p = pose.current
     const headGroup = headRef.current
     const bodyGroup = bodyRef.current
-    if (!headGroup || !bodyGroup || !landmarker) return
+    if (!headGroup || !bodyGroup) return
 
-    // 1. new picture? ask MediaPipe where the face is
-    const result = detectFrame(landmarker, source, memo.current)
-    const data = result?.facialTransformationMatrixes?.[0]?.data
-    if (data) {
-      matrix.fromArray(data).decompose(p.nextPos, p.nextQuat, p.nextScale)
-      p.seenAt = performance.now()
-      latest.current = { landmarks: result.faceLandmarks?.[0] ?? null, seenAt: p.seenAt }
+    // 1. is there a newer head pose from the tracker?
+    const face = latest.current
+    if (face?.matrix && face.seenAt !== p.handled) {
+      p.handled = face.seenAt
+      matrix.fromArray(face.matrix).decompose(p.nextPos, p.nextQuat, p.nextScale)
+      p.seenAt = face.seenAt
       if (p.snap) { p.pos.copy(p.nextPos); p.quat.copy(p.nextQuat); p.scale.copy(p.nextScale); p.snap = false }
     }
 
     // 2. show the pieces only while a face was seen recently
     const seen = performance.now() - p.seenAt < FACE_LOST_MS
-    if (seen !== p.visible) { p.visible = seen; onFaceChange?.(seen) }
     headGroup.visible = seen
     bodyGroup.visible = seen
     if (!seen) { p.snap = true; return }

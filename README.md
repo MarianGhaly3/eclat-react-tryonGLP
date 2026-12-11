@@ -84,10 +84,14 @@ Glasses, earrings and necklaces are **GLB 3D files** drawn on top of the live ca
 The code is in `src/tryon/` and is plugged into `src/components/TryOnStudio.jsx`.
 
 ```bash
-npm install three @react-three/fiber @react-three/drei @mediapipe/tasks-vision
-npm install            # postinstall copies the MediaPipe wasm and downloads the face model into public/mediapipe/
-npm run dev
+npm install            # installs everything (three, fiber, drei, MediaPipe are in package.json) and, in postinstall,
+                       # copies the MediaPipe wasm + downloads the face model into public/mediapipe/
+npm run dev            # predev re-checks those two MediaPipe files every time
 ```
+
+**Makeup needs no GLB files.** It works as soon as the camera opens and MediaPipe's files exist. Glasses, earrings and necklaces show as small stickers until you add their GLB files.
+
+If the makeup does not appear, the studio now shows the reason on the camera. Most common fix: `npm run setup:mediapipe` (needs internet once), then check that `public/mediapipe/face_landmarker.task` and `public/mediapipe/wasm/` exist. Pick a product from the **Makeup** tab, and look at the browser console for lines starting with `[try-on]`.
 
 * Put your GLB files in `public/models/<glasses|earrings|necklaces>/<product-id>.glb` and set `tryOn.model` in `products.json` (see `public/models/README.md`).
 * Check a file: `npm run inspect:glb -- public/models/glasses/sol-aviator.glb`

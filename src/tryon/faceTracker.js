@@ -4,7 +4,17 @@ import { FACE_MODEL_URL, WASM_URL } from './config'
 
 const cache = {}
 
+// Vite answers a missing file with index.html (status 200), so also check that it is not HTML
+async function assertFile(url, what) {
+  let response
+  try { response = await fetch(url, { method: 'HEAD' }) } catch { return }   // offline server: let MediaPipe report it
+  const type = response.headers.get('content-type') || ''
+  if (!response.ok || type.includes('text/html')) throw new Error(`MISSING_FILE: ${what} (${url})`)
+}
+
 async function build(runningMode) {
+  await assertFile(FACE_MODEL_URL, 'face_landmarker.task')
+  await assertFile(`${WASM_URL}/vision_wasm_internal.js`, 'mediapipe/wasm')
   const fileset = await FilesetResolver.forVisionTasks(WASM_URL)
   const create = (delegate) =>
     FaceLandmarker.createFromOptions(fileset, {
@@ -48,4 +58,12 @@ export function detectFrame(landmarker, source, memo) {
   if (memo.done || !el.complete || !el.naturalWidth) return null
   memo.done = true
   return landmarker.detect(el)
+}
+
+/** A short message for the shopper / developer, shown in the studio when tracking cannot start. */
+export function explainTrackerError(error) {
+  const text = String(error?.message || error)
+  if (text.includes('face_landmarker.task')) return 'Face model file is missing. Run: npm run setup:mediapipe'
+  if (text.includes('mediapipe/wasm')) return 'MediaPipe files are missing. Run: npm install, then npm run setup:mediapipe'
+  return 'Face tracking could not start (open the browser console for details).'
 }

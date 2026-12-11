@@ -50,21 +50,23 @@ function drawEyes(ctx, pts, color) {
 
 export default function MakeupLayer({ ref, products, latest, view, box }) {
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-  const painted = useRef(0)
+  const painted = useRef(null)     // seenAt of the face we drew last (null = canvas is empty)
 
   useEffect(() => {
     let frame = 0
+    painted.current = null          // products / size changed: draw again even for the same face
     const loop = () => {
       frame = requestAnimationFrame(loop)
       const canvas = ref.current
       const data = latest.current
       if (!canvas || !view) return
-      if (data?.seenAt === painted.current) return        // nothing new to draw
-      painted.current = data?.seenAt
+      const fresh = !!data?.landmarks && performance.now() - data.seenAt <= FACE_LOST_MS
+      if (fresh ? data.seenAt === painted.current : painted.current === null) return   // nothing new to draw
+      painted.current = fresh ? data.seenAt : null
       const ctx = canvas.getContext('2d')
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, box.w, box.h)
-      if (!data?.landmarks || performance.now() - data.seenAt > FACE_LOST_MS) return
+      if (!fresh) return              // face lost: leave the canvas empty
       const pts = data.landmarks.map((p) => landmarkToView(p, view))
       products.forEach((product) => {
         const { type, gloss } = product.tryOn
