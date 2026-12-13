@@ -89,6 +89,8 @@ npm install            # installs everything (three, fiber, drei, MediaPipe are 
 npm run dev            # predev re-checks those two MediaPipe files every time
 ```
 
+The invisible head that hides the far glasses arm is ON (`OCCLUDER_ENABLED` in `src/tryon/config.js`, shape in `HeadOccluder.jsx`; tick "try head occluder" under `?tune=1` to see it). Makeup is blended with the real skin pixels (multiply + feathered edges), not painted flat.
+
 **Makeup needs no GLB files.** It works as soon as the camera opens and MediaPipe's files exist. Glasses, earrings and necklaces show as small stickers until you add their GLB files.
 
 If the makeup does not appear, the studio now shows the reason on the camera. Most common fix: `npm run setup:mediapipe` (needs internet once), then check that `public/mediapipe/face_landmarker.task` and `public/mediapipe/wasm/` exist. Pick a product from the **Makeup** tab, and look at the browser console for lines starting with `[try-on]`.

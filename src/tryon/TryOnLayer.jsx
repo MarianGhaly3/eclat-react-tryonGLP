@@ -168,7 +168,7 @@ export default function TryOnLayer({ ref, source, mirror, models, makeup, onFace
         </Canvas>
       </ErrorBoundary>
 
-      {view && <MakeupLayer ref={makeupRef} products={makeup} latest={latest} view={view} box={box} />}
+      {view && <MakeupLayer ref={makeupRef} products={makeup} latest={latest} view={view} box={box} video={source.element} dims={dims} />}
 
     </div>
 

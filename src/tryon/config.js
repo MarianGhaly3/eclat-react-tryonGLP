@@ -22,8 +22,8 @@ export const NECK_FOLLOW = 0.3
 /** The point the head turns around, in head space (cm). */
 export const NECK_PIVOT = [0, -9, -2]
 
-/** The invisible head that hides glasses arms / far earring behind the face. Turn on after you fitted HEAD in HeadOccluder.jsx. */
-export const OCCLUDER_ENABLED = false
+/** The invisible head that hides glasses arms / far earring behind the face. Shape: HEAD in HeadOccluder.jsx. */
+export const OCCLUDER_ENABLED = true
 
 /** Product types drawn as flat colour on the face instead of a GLB. */
 export const MAKEUP_TYPES = ['lips', 'blush', 'eyes']
