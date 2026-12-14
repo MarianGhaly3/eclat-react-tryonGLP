@@ -251,6 +251,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; lett
 .stars i { color: var(--gold); font-size: 11px; }
 .card h3 { font-family: var(--font-body); font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
 .swatches { display: flex; gap: 6px; margin-top: 6px; }
+.swatches i.on { box-shadow: 0 0 0 1.5px var(--primary); }
 .swatches i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px var(--line); display: block; }
 .price { display: flex; gap: 8px; align-items: baseline; margin-top: auto; padding-top: 6px; }
 .price b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -446,6 +447,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; lett
 .t-item strong { font-size: 14px; font-weight: 600; display: block; }
 .t-item small { color: var(--muted); font-size: 13px; }
 .t-item.on { border-color: var(--primary); background: var(--primary-50); }
+.t-row { display: grid; gap: 6px; }
+.t-shades { display: flex; align-items: center; gap: 8px; padding: 0 10px 4px 84px; }
+.t-shades span { font-size: 12.5px; color: var(--muted); margin-right: 4px; min-width: 64px; }
+.t-shades button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.t-shades button.on { box-shadow: 0 0 0 2px var(--primary); }
 .t-item .chk { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #DCC2CA; display: grid; place-items: center; font-size: 11px; }
 .t-item.on .chk { background: var(--primary); border-color: var(--primary); color: #fff; }
 .t-foot { padding: 16px 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
@@ -556,6 +562,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; lett
   .t-panel .head { padding: 16px 18px 8px; }
   .t-panel .head .eyebrow, .t-panel .head p, .ai-tip { display: none; }
   .t-panel h3 { font-size: 20px; margin-top: 0 !important; }
+  .t-shades { padding-left: 8px; flex-wrap: wrap; }
+  .t-shades span { min-width: 0; width: 100%; }
   .t-list { grid-auto-flow: column; grid-auto-columns: 220px; overflow-x: auto; overflow-y: hidden; padding: 4px 18px 10px; }
   .t-cats { padding-left: 18px; padding-right: 18px; }
   .t-foot { padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); grid-template-columns: 1fr 1fr; }

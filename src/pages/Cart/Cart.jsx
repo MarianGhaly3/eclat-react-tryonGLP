@@ -11,6 +11,7 @@ import { useProducts } from '../../context/ProductsContext'
 import { useStore } from '../../context/StoreContext'
 import { useUI } from '../../context/UIContext'
 import { asset, money } from '../../utils/format'
+import { colorImage } from '../../utils/catalog'
 
 export default function Cart() {
   const { items, isEmpty, removeItem } = useCart() // the bag (react-use-cart)
@@ -90,7 +91,7 @@ export default function Cart() {
                 const link = `/product/${product.id}`
                 return (
                   <div className="cart-line" key={item.id}>
-                    <Link to={link}><img src={asset(product.image)} alt="" /></Link>
+                    <Link to={link}><img src={asset(colorImage(product, item.color))} alt="" /></Link>
 
                     <div className="flex min-w-0 flex-col gap-1">
                       <div className="flex items-start justify-between gap-3">

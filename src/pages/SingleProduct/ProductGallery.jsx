@@ -2,18 +2,21 @@
 import { useState } from 'react'
 import { useUI } from '../../context/UIContext'
 import { asset } from '../../utils/format'
-import { fitScore } from '../../utils/catalog'
+import { colorImage, fitScore } from '../../utils/catalog'
 
 const IMAGE_LABELS = ['Product photo', 'On-model photo', 'Lifestyle photo']
 
-export default function ProductGallery({ product }) {
+export default function ProductGallery({ product, color }) {
   const { openStudio } = useUI()
-  const [current, setCurrent] = useState(product.images[0])
+  // the first picture is the chosen colour; the other pictures (on-model, lifestyle) stay the same
+  const images = [colorImage(product, color), ...product.images.slice(1)]
+  const [index, setIndex] = useState(0)
+  const current = images[index]
   const [zoom, setZoom] = useState({ on: false, origin: '50% 50%' })
-  const tryLive = () => openStudio({ products: [product.id] })
+  const tryLive = () => openStudio({ products: [product.id], shades: { [product.id]: color } })
 
-  const pick = (image) => {
-    setCurrent(image)
+  const pick = (position) => {
+    setIndex(position)
     setZoom({ on: false, origin: '50% 50%' })
   }
 
@@ -30,8 +33,8 @@ export default function ProductGallery({ product }) {
   return (
     <div className="flex flex-col-reverse gap-3.5 md:sticky md:top-[96px] md:flex-row md:gap-3.5">
       <div className="thumbs flex gap-2.5 md:flex-col md:gap-3">
-        {product.images.map((image, index) => (
-          <button key={image} className={image === current ? 'on' : ''} onClick={() => pick(image)} aria-label={IMAGE_LABELS[index]}>
+        {images.map((image, position) => (
+          <button key={position} className={position === index ? 'on' : ''} onClick={() => pick(position)} aria-label={IMAGE_LABELS[position]}>
             <img src={asset(image)} alt="" />
           </button>
         ))}

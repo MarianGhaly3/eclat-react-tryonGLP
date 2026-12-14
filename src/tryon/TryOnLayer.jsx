@@ -11,7 +11,7 @@ import { coverSourceRect, coverViewOffset } from './geometry'
 import { detectFrame, getFaceLandmarker } from './faceTracker'
 import ErrorBoundary from './ErrorBoundary'
 import FaceRig from './FaceRig'
-import HeadOccluder from './HeadOccluder'
+import HeadOccluder, { NeckOccluder } from './HeadOccluder'
 import MakeupLayer from './MakeupLayer'
 import StudioLight from './StudioLight'
 import TuningPanel from './TuningPanel'
@@ -163,7 +163,7 @@ export default function TryOnLayer({ ref, source, mirror, models, makeup, onFace
             latest={latest}
             occluder={OCCLUDER_ENABLED || showOccluder ? <HeadOccluder show={showOccluder} /> : null}
             head={models.filter((p) => !isBody(p)).map(renderModel)}
-            body={models.filter(isBody).map(renderModel)}
+            body={[<NeckOccluder key="neck" show={showOccluder} />, ...models.filter(isBody).map(renderModel)]}
           />
         </Canvas>
       </ErrorBoundary>

@@ -58,3 +58,7 @@ export function filterProducts(products, filters, getCategory) {
 
 // A made-up "AI fit score" for the demo: better rated products score higher (about 88–98%).
 export const fitScore = (product) => Math.round(88 + (product.rating - 4.4) * 20)
+
+/** The picture of one colour of a product (falls back to the main picture when that colour has no picture of its own). */
+export const colorImage = (product, colorName) =>
+  product.colors.find((color) => color.name === colorName)?.image || product.image

@@ -6,6 +6,7 @@ import { useProducts } from '../../context/ProductsContext'
 import { useStore } from '../../context/StoreContext'
 import { useUI } from '../../context/UIContext'
 import { asset, money } from '../../utils/format'
+import { colorImage } from '../../utils/catalog'
 
 export default function CartDrawer() {
   const { getProduct } = useProducts()
@@ -33,7 +34,7 @@ export default function CartDrawer() {
           const product = getProduct(item.productId)
           return (
             <div className="line-item" key={item.id}>
-              <img src={asset(product.image)} alt="" />
+              <img src={asset(colorImage(product, item.color))} alt="" />
               <div>
                 <strong>{product.name}</strong>
                 <small>{item.color}</small>

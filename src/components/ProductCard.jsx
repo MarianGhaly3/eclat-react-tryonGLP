@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useProducts } from '../context/ProductsContext'
 import { useStore } from '../context/StoreContext'
 import { useUI } from '../context/UIContext'
 import { asset, discountPercent, money } from '../utils/format'
+import { colorImage } from '../utils/catalog'
 
 // One product in a grid: photo (swaps to the model photo on hover), tags, save button,
 // "Try it on live" button, name, colour swatches and price.
@@ -12,12 +14,13 @@ export default function ProductCard({ product }) {
   const { isSaved, toggleSaved } = useStore()
   const { openStudio } = useUI()
   const saved = isSaved(product.id)
+  const [colorName, setColorName] = useState(product.colors[0].name)   // the swatch you clicked: the photo changes to that colour
   const link = `/product/${product.id}`
 
   return (
     <article className="card rv" data-testid={`card-product-${product.id}`}>
       <Link className="media" to={link} aria-label={product.name}>
-        <img className="main" src={asset(product.image)} alt={product.name} loading="lazy" />
+        <img className="main" src={asset(colorImage(product, colorName))} alt={product.name} loading="lazy" />
         <img className="alt" src={asset(product.images[1])} alt="" loading="lazy" />
       </Link>
 
@@ -53,7 +56,13 @@ export default function ProductCard({ product }) {
         <h3><Link to={link}>{product.name}</Link></h3>
         <div className="swatches">
           {product.colors.map((color) => (
-            <i key={color.name} style={{ background: color.hex }} title={color.name} />
+            <i
+              key={color.name}
+              className={color.image && color.name === colorName ? 'on' : ''}
+              style={{ background: color.hex, cursor: color.image ? 'pointer' : 'default' }}
+              title={color.name}
+              onClick={() => color.image && setColorName(color.name)}
+            />
           ))}
         </div>
         <div className="price">

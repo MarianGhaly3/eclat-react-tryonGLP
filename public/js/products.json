@@ -214,15 +214,15 @@
         "model": "models/glasses/aria-round.glb",
         "offset": [
           0,
-          0,
-          0
+          0.4,
+          -0.3
         ],
         "rotation": [
           0,
           0,
           0
         ],
-        "scale": 1
+        "scale": 0.88
       }
     },
     {
@@ -442,27 +442,26 @@
       "reviewCount": 902,
       "badge": "AI Match",
       "isNew": false,
-      "image": "img/p-lipstick.webp",
+      "image": "img/colors/velvet-berry-berry.webp",
       "images": [
-        "img/p-lipstick.webp",
+        "img/colors/velvet-berry-berry.webp",
         "img/look1.webp"
       ],
       "colors": [
         {
           "name": "Berry",
-          "hex": "#9E1F4B"
-        },
-        {
-          "name": "Rosewood",
-          "hex": "#B5576A"
+          "hex": "#9E1F4B",
+          "image": "img/colors/velvet-berry-berry.webp"
         },
         {
           "name": "Cherry",
-          "hex": "#C21E36"
+          "hex": "#C21E36",
+          "image": "img/p-lipstick.webp"
         },
         {
           "name": "Nude Rose",
-          "hex": "#C98A84"
+          "hex": "#C98A84",
+          "image": "img/colors/velvet-berry-nude-rose.webp"
         }
       ],
       "fit": "Warm · Neutral · Cool",
@@ -481,20 +480,27 @@
       "reviewCount": 318,
       "badge": null,
       "isNew": true,
-      "image": "img/p-gloss.webp",
+      "image": "img/colors/glaze-gloss-nude-rose.webp",
       "images": [
-        "img/p-gloss.webp",
+        "img/colors/glaze-gloss-nude-rose.webp",
         "img/look3.webp",
         "img/look1.webp"
       ],
       "colors": [
         {
           "name": "Nude Rose",
-          "hex": "#D08A88"
+          "hex": "#D4808A",
+          "image": "img/colors/glaze-gloss-nude-rose.webp"
         },
         {
           "name": "Cherry",
-          "hex": "#D02C4A"
+          "hex": "#D02C4A",
+          "image": "img/colors/glaze-gloss-cherry.webp"
+        },
+        {
+          "name": "Coral",
+          "hex": "#E8795F",
+          "image": "img/colors/glaze-gloss-coral.webp"
         }
       ],
       "fit": "All undertones",
@@ -523,15 +529,18 @@
       "colors": [
         {
           "name": "Peach",
-          "hex": "#F49A86"
+          "hex": "#F49A86",
+          "image": "img/p-blush.webp"
         },
         {
           "name": "Petal",
-          "hex": "#EE8FA8"
+          "hex": "#EE8FA8",
+          "image": "img/colors/peach-blush-petal.webp"
         },
         {
           "name": "Mauve",
-          "hex": "#C27E92"
+          "hex": "#C27E92",
+          "image": "img/colors/peach-blush-mauve.webp"
         }
       ],
       "fit": "Fair · Medium · Deep",
@@ -558,15 +567,18 @@
       "colors": [
         {
           "name": "Rose",
-          "hex": "#B9707E"
+          "hex": "#B9707E",
+          "image": "img/p-palette.webp"
         },
         {
           "name": "Bronze",
-          "hex": "#9A6A48"
+          "hex": "#9A6A48",
+          "image": "img/colors/dusk-palette-bronze.webp"
         },
         {
           "name": "Mauve",
-          "hex": "#8E6177"
+          "hex": "#8E6177",
+          "image": "img/colors/dusk-palette-mauve.webp"
         }
       ],
       "fit": "All eye shapes",

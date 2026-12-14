@@ -75,7 +75,7 @@ export default function ProductInfo({ product, category, color, onColor, qty, on
           Add to bag · {money(product.price * qty)}
         </button>
         {product.tryOn ? (
-          <button className="btn btn-outline col-span-2 md:col-span-1" onClick={() => openStudio({ products: [product.id] })}>
+          <button className="btn btn-outline col-span-2 md:col-span-1" onClick={() => openStudio({ products: [product.id], shades: { [product.id]: color } })}>
             <i className="fa-solid fa-camera" /> Try on live
           </button>
         ) : (

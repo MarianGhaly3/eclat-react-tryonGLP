@@ -99,3 +99,7 @@ If the makeup does not appear, the studio now shows the reason on the camera. Mo
 * Check a file: `npm run inspect:glb -- public/models/glasses/sol-aviator.glb`
 * Fit a piece on your face: open the site with `?tune=1` (for example `http://localhost:5173/?tune=1`), open the studio, move the sliders, press "Copy numbers" and paste them into that product's `tryOn`.
 * The camera needs HTTPS (or localhost).
+
+## Colours
+Makeup products have 3 colours each, with a picture per colour in `public/img/colors/` (`colors[].image` in `products.json`).
+Product cards, the product page, the cart and the try-on studio all follow the chosen colour. In the studio, wear a piece and tap one of the colour dots under it.

@@ -5,9 +5,12 @@
 // and save the result in products.json (offset / rotation / scale).
 
 export const ANCHORS = {
-  glasses:  { position: [0, 2.5, 4.5], rotation: [0, 0, 0], scale: 1 },
-  earrings: { position: [7.0, -1.0, 0.5], rotation: [0, 0, 0], scale: 1, mirror: true },   // one GLB, drawn on both ears
-  necklace: { position: [0, -12, 3], rotation: [0, 0, 0], scale: 1, body: true },           // follows the neck, not the head
+  // Measured on a real camera screenshot: the glasses sat ~1 cm too low (pads on the lower nose) and a little too far
+  // forward; the earrings hung ~1.7 cm outside the face and ~1 cm too high; the chain was too long.
+  // (a model that is still too big or too small gets its own "scale" in products.json)
+  glasses:  { position: [0, 3.0, 4.0], rotation: [0, 0, 0], scale: 1 },
+  earrings: { position: [5.8, -2.2, 0.5], rotation: [0, 0, 0], scale: 1, mirror: true },   // one GLB, drawn on both ears
+  necklace: { position: [0, -11.5, 2], rotation: [0, 0, 0], scale: 0.75, body: true },      // follows the neck, not the head
 }
 
 const DEG = Math.PI / 180

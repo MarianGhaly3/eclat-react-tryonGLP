@@ -47,7 +47,7 @@ function ProductPage({ product }) {
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: category.name, to: `/category/${category.id}` }, { label: product.name }]} />
 
       <div className="mt-4 grid items-start gap-6 md:mt-5 md:grid-cols-[1.152fr_1fr] md:gap-14">
-        <ProductGallery product={product} />
+        <ProductGallery key={color} product={product} color={color} />
         <ProductInfo product={product} category={category} color={color} onColor={setColor} qty={qty} onQty={setQty} addButtonRef={addButtonRef} />
       </div>
 
@@ -65,7 +65,7 @@ function ProductPage({ product }) {
       {/* Product-StickyBuy (phones) */}
       <div className={`sticky-buy${addButtonGone ? ' on' : ''} fixed inset-x-0 bottom-[76px] z-[55] flex gap-2.5 px-4 py-2.5 md:hidden`}>
         {product.tryOn && (
-          <button className="btn btn-outline" onClick={() => openStudio({ products: [product.id] })}><i className="fa-solid fa-camera" /> Try on</button>
+          <button className="btn btn-outline" onClick={() => openStudio({ products: [product.id], shades: { [product.id]: color } })}><i className="fa-solid fa-camera" /> Try on</button>
         )}
         <button className="btn btn-primary flex-1" onClick={() => addToCart(product.id, color, qty)}>Add · {money(product.price)}</button>
       </div>

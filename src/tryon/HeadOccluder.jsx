@@ -26,3 +26,16 @@ export default function HeadOccluder({ show = false }) {
     </>
   )
 }
+
+// The NECK: a depth-only cylinder in the body group. The back half of a necklace (the part that goes around the back of
+// the neck) is behind it, so it is hidden when you look from the front; the front of the chain stays visible.
+export const NECK = { center: [0, -12.5, -3], radius: [5, 4.5, 4.6] }   // x radius, half height, z radius (cm)
+
+export function NeckOccluder({ show = false }) {
+  return (
+    <mesh position={NECK.center} scale={[NECK.radius[0], NECK.radius[1] * 2, NECK.radius[2]]} renderOrder={-1}>
+      <cylinderGeometry args={[1, 1, 1, 28]} />
+      <meshBasicMaterial colorWrite={show} wireframe={show} color="#22ff88" />
+    </mesh>
+  )
+}

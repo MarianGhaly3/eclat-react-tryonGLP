@@ -7,6 +7,7 @@ import { useProducts } from '../context/ProductsContext'
 import { useStore } from '../context/StoreContext'
 import { useUI } from '../context/UIContext'
 import { asset, money } from '../utils/format'
+import { colorImage } from '../utils/catalog'
 import { MAKEUP_TYPES } from '../tryon/config'
 import { explainTrackerError } from '../tryon/faceTracker'
 
@@ -24,6 +25,7 @@ export default function TryOnStudio() {
   const { studio, closeStudio, showToast, addCapturedLook } = useUI()
 
   const [selected, setSelected] = useState({})        // { slot: productId } -> one piece per slot
+  const [shades, setShades] = useState({})            // { productId: colour name } -> the colour you picked for each piece
   const [category, setCategory] = useState('all')
   const [mode, setMode] = useState('demo')             // 'live' camera or 'demo' model
   const [status, setStatus] = useState(null)           // { spinner, text } shown over the picture
@@ -88,6 +90,7 @@ export default function TryOnStudio() {
     const start = {}
     ids.map(getProduct).filter((p) => p?.tryOn).forEach((p) => { start[p.tryOn.type] = p.id })
     setSelected(start)
+    setShades(studio.options.shades || {})      // opened from a product page: keep the colour chosen there
     setTrackerFailed(false)
     setTrackerError('')
     setThreeFailed(false)
@@ -109,10 +112,15 @@ export default function TryOnStudio() {
   const visibleProducts = tryOnProducts.filter((p) => category === 'all' || p.category === category)
   const worn = Object.values(selected).map(getProduct)
 
+  // the colour picked for a piece (the first colour until you pick another)
+  const shadeOf = (product) => product.colors.find((c) => c.name === shades[product.id]) || product.colors[0]
+  // the same product with the picked colour moved to the front: makeup and tinted GLBs use colors[0] as their colour
+  const withShade = (product) => ({ ...product, colors: [shadeOf(product), ...product.colors.filter((c) => c !== shadeOf(product))] })
+
   // How each worn piece is shown: GLB in 3D, makeup on the face, or the old sticker as a fallback
-  const models = trackerFailed || threeFailed ? [] : worn.filter((p) => p.tryOn.model && !failedModels.has(p.id))
-  const makeup = trackerFailed ? [] : worn.filter((p) => MAKEUP_TYPES.includes(p.tryOn.type))
-  const stickers = worn.filter((p) => !models.includes(p) && !makeup.includes(p))
+  const models = trackerFailed || threeFailed ? [] : worn.filter((p) => p.tryOn.model && !failedModels.has(p.id)).map(withShade)
+  const makeup = trackerFailed ? [] : worn.filter((p) => MAKEUP_TYPES.includes(p.tryOn.type)).map(withShade)
+  const stickers = worn.filter((p) => !models.some((m) => m.id === p.id) && !makeup.some((m) => m.id === p.id))
   const source = mode === 'live'
     ? { kind: 'video', element: videoRef.current }
     : { kind: 'image', element: demoRef.current }
@@ -138,7 +146,7 @@ export default function TryOnStudio() {
 
   const buyLook = () => {
     if (!worn.length) return showToast('Pick a piece first')
-    worn.forEach((p) => addToCart(p.id, undefined, 1, { silent: true }))
+    worn.forEach((p) => addToCart(p.id, shadeOf(p).name, 1, { silent: true }))
     closeStudio()
     showToast(`${worn.length} ${worn.length === 1 ? 'piece' : 'pieces'} added to your bag`)
   }
@@ -205,7 +213,7 @@ export default function TryOnStudio() {
           <div className="t-worn">
             {stickers.map((product) => (
               <div className="sticker" key={product.id}>
-                <img src={asset(product.image)} alt="" />
+                <img src={asset(colorImage(product, shadeOf(product).name))} alt="" />
                 <span>{product.name}</span>
               </div>
             ))}
@@ -267,15 +275,33 @@ export default function TryOnStudio() {
         <div className="t-list">
           {visibleProducts.map((product) => {
             const on = selected[product.tryOn.type] === product.id
+            const shade = shadeOf(product)
             return (
-              <button key={product.id} className={on ? 't-item on' : 't-item'} onClick={() => togglePiece(product)}>
-                <img src={asset(product.image)} alt="" />
-                <div>
-                  <strong>{product.name}</strong>
-                  <small>{SLOT_LABEL[product.tryOn.type]} · {money(product.price)}</small>
-                </div>
-                <span className="chk">{on && <i className="fa-solid fa-check" />}</span>
-              </button>
+              <div key={product.id} className="t-row">
+                <button className={on ? 't-item on' : 't-item'} onClick={() => togglePiece(product)}>
+                  <img src={asset(colorImage(product, shade.name))} alt="" />
+                  <div>
+                    <strong>{product.name}</strong>
+                    <small>{SLOT_LABEL[product.tryOn.type]} · {money(product.price)}</small>
+                  </div>
+                  <span className="chk">{on && <i className="fa-solid fa-check" />}</span>
+                </button>
+                {on && product.colors.length > 1 && (
+                  <div className="t-shades" aria-label="Choose a colour">
+                    <span>{shade.name}</span>
+                    {product.colors.map((color) => (
+                      <button
+                        key={color.name}
+                        className={color.name === shade.name ? 'on' : ''}
+                        style={{ background: color.hex }}
+                        title={color.name}
+                        aria-label={color.name}
+                        onClick={() => setShades({ ...shades, [product.id]: color.name })}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
             )
           })}
         </div>

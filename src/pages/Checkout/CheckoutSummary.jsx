@@ -3,6 +3,7 @@
 import TotalsRows from '../../components/TotalsRows'
 import { useProducts } from '../../context/ProductsContext'
 import { asset, money } from '../../utils/format'
+import { colorImage } from '../../utils/catalog'
 
 export function OrderLines({ items }) {
   const { getProduct } = useProducts()
@@ -10,7 +11,7 @@ export function OrderLines({ items }) {
     const product = getProduct(item.productId)
     return (
       <div className="sum-line" key={item.id}>
-        <div className="th"><img src={asset(product.image)} alt="" /><span className="q">{item.quantity}</span></div>
+        <div className="th"><img src={asset(colorImage(product, item.color))} alt="" /><span className="q">{item.quantity}</span></div>
         <div className="min-w-0">
           <b className="block truncate text-[15px] font-semibold">{product.name}</b>
           <small className="text-[13px] text-muted">{item.color}</small>
