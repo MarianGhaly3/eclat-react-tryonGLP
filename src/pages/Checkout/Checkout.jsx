@@ -2,13 +2,12 @@
 //   the bag has items            -> the checkout form
 //   the bag is empty + an order was just placed -> the confirmation
 //   the bag is empty, no order   -> "Your bag is empty"
-// This file keeps the form values, the validation and "Place order".
+// This file keeps the form values, the validation and "Place order". Payment is always cash on delivery: nothing to enter.
 import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from 'react-use-cart'
 import { useStore } from '../../context/StoreContext'
 import { useUI } from '../../context/UIContext'
-import { formatCardNumber, formatExpiry, onlyDigits } from '../../utils/format'
 import CheckoutForm from './CheckoutForm'
 import CheckoutSummary from './CheckoutSummary'
 import CheckoutSuccess from './CheckoutSuccess'
@@ -17,35 +16,19 @@ import CheckoutSuccess from './CheckoutSuccess'
 const digits = (text) => text.replace(/\D/g, '')
 const filled = (min) => (text) => text.trim().length >= min
 
-function isFutureExpiry(text) {
-  const match = text.match(/^(\d{2}) \/ (\d{2})$/) // "MM / YY"
-  if (!match) return false
-  const month = Number(match[1])
-  const year = 2000 + Number(match[2])
-  const now = new Date()
-  return month >= 1 && month <= 12 && (year > now.getFullYear() || (year === now.getFullYear() && month >= now.getMonth() + 1))
-}
-
 const RULES = {
   email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
-  phone: (v) => !v || digits(v).length >= 7, // optional
+  phone: (v) => digits(v).length >= 7, // the courier calls this number
   first: filled(1),
   last: filled(1),
   addr: filled(4),
   city: filled(1),
   zip: filled(3),
-  card: (v) => digits(v).length >= 13 && digits(v).length <= 19,
-  cname: filled(2),
-  exp: isFutureExpiry,
-  cvc: (v) => /^\d{3,4}$/.test(v),
 }
-
-// Fields that are re-formatted while the shopper types
-const FORMAT = { card: formatCardNumber, exp: formatExpiry, cvc: (v) => onlyDigits(v, 4) }
 
 const EMPTY = {
   email: '', phone: '', first: '', last: '', addr: '', apt: '', city: '', zip: '',
-  country: 'United States', card: '', cname: '', exp: '', cvc: '',
+  country: 'United States',
 }
 
 export default function Checkout() {
@@ -63,9 +46,8 @@ export default function Checkout() {
   // Typing in a field (the input's name matches a key of values)
   const change = (event) => {
     const { name, value } = event.target
-    const text = FORMAT[name] ? FORMAT[name](value) : value
-    setValues({ ...values, [name]: text })
-    if (errors[name]) setErrors({ ...errors, [name]: !RULES[name](text) }) // re-check a field that showed an error
+    setValues({ ...values, [name]: value })
+    if (errors[name]) setErrors({ ...errors, [name]: !RULES[name](value) }) // re-check a field that showed an error
   }
 
   // Leaving a field that has text: check it
@@ -96,6 +78,7 @@ export default function Checkout() {
       method,
       name: values.first.trim(),
       email: values.email.trim(),
+      phone: values.phone.trim(),
       ship: [values.addr.trim(), values.apt.trim(), `${values.city.trim()} ${values.zip.trim()}`, values.country].filter(Boolean),
     })
     clearPromo()
@@ -114,7 +97,7 @@ export default function Checkout() {
       <header className="topbar">
         <div className="container-x relative flex h-[64px] items-center justify-between gap-4 md:h-[76px]">
           <Link className="brand" to="/" aria-label="ÉCLAT home"><span className="brand-name">ÉCLAT</span><span className="brand-sub">Virtual Try-On</span></Link>
-          <span className="flex items-center gap-2 text-sm font-medium text-ink-2"><i className="fa-solid fa-lock text-primary" /> Secure checkout</span>
+          <span className="flex items-center gap-2 text-sm font-medium text-ink-2"><i className="fa-solid fa-money-bill-wave text-primary" /> Cash on delivery</span>
           <Link className="link-more" to="/cart" aria-label="Back to bag"><i className="fa-solid fa-arrow-left" /> <span className="hidden sm:inline">Back to bag</span></Link>
         </div>
       </header>
@@ -160,7 +143,7 @@ export default function Checkout() {
       <footer className="footer pt-8 pb-8">
         <div className="container-x foot-base flex flex-wrap justify-between gap-3">
           <span>© 2026 ÉCLAT</span>
-          <span>Secure checkout · 30-day returns · Free shipping over $60</span>
+          <span>Cash on delivery · 30-day returns · Free shipping over $60</span>
         </div>
       </footer>
     </>

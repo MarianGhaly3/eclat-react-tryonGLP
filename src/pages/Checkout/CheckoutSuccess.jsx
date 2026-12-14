@@ -1,5 +1,6 @@
 // Checkout-Success: the confirmation shown after "Place order" (check badge, order number, recap)
 import { Link } from 'react-router-dom'
+import { money } from '../../utils/format'
 import TotalsRows from '../../components/TotalsRows'
 import { OrderLines } from './CheckoutSummary'
 
@@ -9,7 +10,7 @@ export default function CheckoutSuccess({ order }) {
       <div className="check-badge mx-auto mb-6 pop"><i className="fa-solid fa-check" /></div>
       <span className="eyebrow justify-center">Order confirmed</span>
       <h1 className="h2 mt-3">Thank you, {order.name}</h1>
-      <p className="muted mx-auto mt-3 max-w-[46ch]">Your order is confirmed. A receipt is on its way to {order.email}.</p>
+      <p className="muted mx-auto mt-3 max-w-[46ch]">Your order is confirmed. A confirmation is on its way to {order.email}, and the courier will call {order.phone} before delivery.</p>
 
       <div className="panel mt-8 p-5 text-left md:p-6">
         <div className="mb-4 flex items-center justify-between gap-3 border-b border-line pb-4">
@@ -21,7 +22,8 @@ export default function CheckoutSuccess({ order }) {
         <div className="mt-4 grid gap-1 border-t border-line pt-4 text-sm text-ink-2">
           <b className="text-ink">Shipping to</b>
           {order.ship.map((line) => <span key={line}>{line}</span>)}
-          <span className="mt-1">{order.method === 'express' ? 'Express · 1–2 business days' : 'Standard · 3–5 business days'}</span>
+          <span className="mt-1">Payment: cash on delivery · pay {money(order.totals.total)} when it arrives</span>
+          <span>{order.method === 'express' ? 'Express · 1–2 business days' : 'Standard · 3–5 business days'}</span>
         </div>
       </div>
 

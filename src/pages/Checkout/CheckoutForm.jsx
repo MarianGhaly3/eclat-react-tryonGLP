@@ -1,4 +1,4 @@
-// The four boxes of the checkout form: Contact, Shipping address, Delivery and Payment.
+// The four boxes of the checkout form: Contact, Shipping address, Delivery and Payment (cash on delivery).
 // `form` = { values, errors, change, blur } comes from Checkout.jsx.
 import { money } from '../../utils/format'
 
@@ -33,7 +33,7 @@ export default function CheckoutForm({ form, method, onMethod, getTotals }) {
         <BoxTitle>Contact</BoxTitle>
         <div className="grid gap-4 md:grid-cols-2">
           <Field form={form} name="email" label="Email" type="email" placeholder="you@example.com" autoComplete="email" message="Enter a valid email address." />
-          <Field form={form} name="phone" label="Phone" optional type="tel" placeholder="+1 555 000 0000" autoComplete="tel" message="Enter a valid phone number." />
+          <Field form={form} name="phone" label="Phone" type="tel" placeholder="+1 555 000 0000" autoComplete="tel" message="Enter a valid phone number (the courier will call it)." />
         </div>
       </Box>
 
@@ -70,19 +70,14 @@ export default function CheckoutForm({ form, method, onMethod, getTotals }) {
         </div>
       </Box>
 
-      {/* Checkout-Payment (demo only: nothing is sent anywhere) */}
+      {/* Checkout-Payment: only cash on delivery, so there is nothing to type */}
       <Box>
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-display text-[22px] font-medium md:text-2xl">Payment</h2>
-          <span className="flex items-center gap-1.5 text-[13px] text-muted"><i className="fa-solid fa-lock" /> Encrypted</span>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Field form={form} name="card" label="Card number" wide inputMode="numeric" placeholder="1234 5678 9012 3456" autoComplete="cc-number" maxLength={23} message="Enter a valid card number." />
-          <Field form={form} name="cname" label="Name on card" wide autoComplete="cc-name" />
-          <Field form={form} name="exp" label="Expiry" inputMode="numeric" placeholder="MM / YY" autoComplete="cc-exp" maxLength={7} message="Enter a valid future date." />
-          <Field form={form} name="cvc" label="CVC" inputMode="numeric" placeholder="123" autoComplete="cc-csc" maxLength={4} message="3 or 4 digits." />
-        </div>
-        <p className="mt-4 text-[13px] text-muted">This is a front-end prototype — card details are validated in your browser and never sent anywhere.</p>
+        <BoxTitle>Payment</BoxTitle>
+        <label className="opt">
+          <input type="radio" name="pay" checked readOnly />
+          <div className="flex-1"><strong>Cash on delivery</strong><small>Pay in cash to the courier when your order arrives</small></div>
+          <i className="fa-solid fa-money-bill-wave text-xl text-primary" />
+        </label>
       </Box>
     </>
   )

@@ -146,10 +146,10 @@ export default function Cart() {
               </p>
             </div>
 
-            <Link className="btn btn-primary btn-block" to="/checkout"><i className="fa-solid fa-lock" /> Checkout securely</Link>
+            <Link className="btn btn-primary btn-block" to="/checkout"><i className="fa-solid fa-bag-shopping" /> Checkout</Link>
             <ul className="grid gap-2 text-[13px] text-ink-2">
               <li><i className="fa-solid fa-rotate-left w-5 text-primary" /> 30-day easy returns</li>
-              <li><i className="fa-solid fa-shield-halved w-5 text-primary" /> Secure, encrypted checkout</li>
+              <li><i className="fa-solid fa-money-bill-wave w-5 text-primary" /> Pay in cash on delivery</li>
             </ul>
           </aside>
         </div>

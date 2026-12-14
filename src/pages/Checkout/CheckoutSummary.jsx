@@ -29,7 +29,7 @@ export default function CheckoutSummary({ items, totals }) {
       <div className="flex flex-col gap-3.5"><OrderLines items={items} /></div>
       <div className="flex flex-col gap-2.5 border-t border-line pt-4 text-[15px]"><TotalsRows totals={totals} /></div>
       {/* form="checkoutForm": this button is outside the <form> but still submits it */}
-      <button className="btn btn-primary btn-block !h-[54px]" type="submit" form="checkoutForm"><i className="fa-solid fa-lock" /> Place order</button>
+      <button className="btn btn-primary btn-block !h-[54px]" type="submit" form="checkoutForm"><i className="fa-solid fa-check" /> Place order · Pay on delivery</button>
       <p className="text-center text-[12px] text-muted">By placing your order you agree to the ÉCLAT terms &amp; 30-day returns policy.</p>
     </aside>
   )

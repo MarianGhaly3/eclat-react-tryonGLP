@@ -29,6 +29,9 @@ with the sections written top to bottom and marked by comments (`Cart-Summary`, 
 Bigger pages add only the files they really need (`Checkout/` has the form, the summary and the confirmation;
 `Home/` has one file per section).
 
+**Payment:** the shop takes **cash on delivery** only. Checkout asks for contact, address and delivery speed (the phone number is
+required because the courier calls before delivery); there are no card fields. The order is kept in the browser (no server).
+
 ## Project structure
 
 ```

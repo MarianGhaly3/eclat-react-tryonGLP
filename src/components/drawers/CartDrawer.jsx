@@ -65,7 +65,7 @@ export default function CartDrawer() {
           <div className="sum"><span>Shipping</span><span>{totals.shipping ? money(totals.shipping) : 'Free'}</span></div>
           <div className="sum total"><span>Total</span><span>{money(totals.total)}</span></div>
           <Link className="btn btn-ghost btn-block" to="/cart">View bag</Link>
-          <Link className="btn btn-primary btn-block" to="/checkout">Checkout securely</Link>
+          <Link className="btn btn-primary btn-block" to="/checkout">Checkout</Link>
         </div>
       )}
     </>
